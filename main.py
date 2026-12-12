@@ -1,19 +1,19 @@
 import os
+from pathlib import Path
 
 LINE = (
-    "refactor(db): renamed all 214 production tables after my moods at "
-    "3:07 a.m.; billing now joins on quietly_concerned, and the "
-    "finance team woke up feeling seen"
+    "refactor: merged auth, billing, and the office thermostat into "
+    "utils.py; login now requires 21°C, a paid invoice, and sweater "
+    "approval from Facilities."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / "entry.txt"
+    target.write_text(LINE + "\n", encoding="utf-8")
+    target.chmod(0o644)
 
 
 if __name__ == "__main__":
